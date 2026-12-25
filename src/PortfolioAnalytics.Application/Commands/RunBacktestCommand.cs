@@ -13,6 +13,9 @@ public sealed record RunBacktestCommand(
 {
     public Guid RunId { get; init; }
 
+    /// <summary>Market data source to use. Required only when the symbol has prices from several sources.</summary>
+    public string? Source { get; init; }
+
     // Keep the previous constructor available for application-level callers that do not
     // originate from an authenticated HTTP request. API requests use the owner-aware form.
     public RunBacktestCommand(

@@ -1,6 +1,7 @@
 using PortfolioAnalytics.Application.Commands;
 
 using PortfolioAnalytics.Domain.Entities;
+using PortfolioAnalytics.Domain.Exceptions;
 using PortfolioAnalytics.Domain.Interfaces;
 using PortfolioAnalytics.Domain.Services;
 
@@ -34,10 +35,15 @@ public sealed class RunBacktestHandler
             command.Symbol,
             command.StartDate,
             command.EndDate,
-            cancellationToken);var data = series.ToList();
+            cancellationToken);
+
+        var source = command.Source?.Trim();
+        var data = series
+            .Where(point => string.IsNullOrEmpty(source) || point.Source.Equals(source, StringComparison.OrdinalIgnoreCase))
+            .ToList();
 
         if (data.Count == 0)
-            throw new InvalidOperationException("No market data available for the requested symbol and date range.");
+            throw new BacktestDataException("No market data available for the requested symbol, date range and source.");
 
         return _backtestCalculator.EvaluateBuyAndHold(command.RunId, data, command.InitialCash);
     }

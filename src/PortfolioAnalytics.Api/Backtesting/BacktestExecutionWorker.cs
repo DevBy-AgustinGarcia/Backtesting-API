@@ -1,5 +1,6 @@
 using PortfolioAnalytics.Application.Handlers;
 using PortfolioAnalytics.Application.Services;
+using PortfolioAnalytics.Domain.Exceptions;
 
 namespace PortfolioAnalytics.Api.Backtesting;
 
@@ -62,6 +63,10 @@ public sealed class BacktestExecutionWorker : BackgroundService
                 _store.Update(workItem.RunId, run => run with
                 {
                     Status = "Failed",
+                    // Only data problems are explained; other errors may expose internal details.
+                    FailureReason = exception is BacktestDataException
+                        ? exception.Message
+                        : "The backtest failed unexpectedly.",
                     CompletedAt = DateTime.UtcNow
                 });
                 _logger.LogError(exception, "Backtest {RunId} failed during background execution.", workItem.RunId);

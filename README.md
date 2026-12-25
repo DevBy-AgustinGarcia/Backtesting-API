@@ -155,6 +155,8 @@ Protected portfolio operations are scoped to the authenticated user. A portfolio
 
 On startup, the API loads a fixed sample series for `AAPL`, `MSFT`, and `SPY` covering 2024-01-02 through 2024-01-04. This allows the market-data and backtest flows to be reproduced without an external provider.
 
+Prices are shared by every user, so `POST /api/market-data` only works in Development. A backtest uses a single source: send `source` when a symbol has prices from several. Annualized return and Sharpe are `null` for periods shorter than one year, and a failed run explains why in `failureReason`.
+
 ## MVP flow
 
 ### 1. Registration and authentication

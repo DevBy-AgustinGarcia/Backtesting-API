@@ -9,4 +9,7 @@ public sealed class BacktestRunRequest
     public DateOnly StartDate { get; set; }
     public DateOnly EndDate { get; set; }
     public decimal InitialCapital { get; set; } = 10000m;
+
+    /// <summary>Market data source. Required only when the symbol has prices from several sources.</summary>
+    public string? Source { get; set; }
 }

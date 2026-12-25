@@ -19,21 +19,30 @@ public sealed class MarketDataController : ControllerBase
 {
     private readonly SyncMarketDataHandler _syncMarketDataHandler;
     private readonly GetMarketDataBySymbolHandler _getMarketDataBySymbolHandler;
+    private readonly IHostEnvironment _environment;
 
     public MarketDataController(
         SyncMarketDataHandler syncMarketDataHandler,
-        GetMarketDataBySymbolHandler getMarketDataBySymbolHandler)
+        GetMarketDataBySymbolHandler getMarketDataBySymbolHandler,
+        IHostEnvironment environment)
     {
         _syncMarketDataHandler = syncMarketDataHandler;
         _getMarketDataBySymbolHandler = getMarketDataBySymbolHandler;
+        _environment = environment;
     }
 
     /// <summary>
     /// Stores a batch of market data points. This is useful for ingesting a local CSV or a small provider response.
+    /// Prices are shared by all users, so this endpoint only exists in Development.
     /// </summary>
     [HttpPost]
     public async Task<ActionResult<IEnumerable<MarketDataPointResponse>>> SyncAsync([FromBody] IEnumerable<MarketDataPointRequest> request, CancellationToken cancellationToken)
     {
+        if (!_environment.IsDevelopment())
+        {
+            return NotFound();
+        }
+
         if (request is null)
         {
             return BadRequest("A market data payload is required.");
