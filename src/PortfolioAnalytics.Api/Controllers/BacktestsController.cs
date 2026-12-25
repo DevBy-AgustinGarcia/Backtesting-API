@@ -65,6 +65,7 @@ public sealed class BacktestsController : ControllerBase
             StartDate = request.StartDate,
             EndDate = request.EndDate,
             InitialCapital = request.InitialCapital,
+            Source = request.Source,
             StrategyType = "BuyAndHold",
             Status = "Queued",
             CreatedAt = DateTime.UtcNow,
@@ -77,7 +78,7 @@ public sealed class BacktestsController : ControllerBase
                 new BacktestWorkItem(
                     response.Id,
                     currentUserId,
-                    new RunBacktestCommand(currentUserId, request.Symbol, request.StartDate, request.EndDate, request.InitialCapital){ RunId = response.Id }),
+                    new RunBacktestCommand(currentUserId, request.Symbol, request.StartDate, request.EndDate, request.InitialCapital) { RunId = response.Id, Source = request.Source }),
                 cancellationToken);
         }
         catch (BacktestQueueFullException)

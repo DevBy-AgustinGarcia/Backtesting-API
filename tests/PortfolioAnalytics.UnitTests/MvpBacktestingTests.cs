@@ -5,6 +5,7 @@ using PortfolioAnalytics.Application.Queries;
 using PortfolioAnalytics.Application.Services;
 using PortfolioAnalytics.Domain.Entities;
 using PortfolioAnalytics.Domain.Enums;
+using PortfolioAnalytics.Domain.Exceptions;
 using PortfolioAnalytics.Domain.Services;
 using PortfolioAnalytics.Infrastructure.Identity;
 using PortfolioAnalytics.Infrastructure.Repositories;
@@ -137,7 +138,7 @@ public class MvpBacktestingTests
         var calculator = new BacktestCalculator();
         var handler = new RunBacktestHandler(repository, new BacktestCalculator());
 
-        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+        var exception = await Assert.ThrowsAsync<BacktestDataException>(() =>
             handler.HandleAsync(new RunBacktestCommand(Guid.NewGuid(), "AAPL", new DateOnly(2024, 1, 10), new DateOnly(2024, 1, 12), 10000m)));
 
         Assert.Contains("No market data available", exception.Message);

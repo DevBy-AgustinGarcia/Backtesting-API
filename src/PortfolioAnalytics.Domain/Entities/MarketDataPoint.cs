@@ -30,6 +30,18 @@ public class MarketDataPoint
         if (high < low)
             throw new ArgumentException("High price cannot be lower than low price.", nameof(high));
 
+        if (low <= 0)
+            throw new ArgumentException("Prices must be greater than zero.", nameof(low));
+
+        if (open < low || open > high)
+            throw new ArgumentException("Open price must be between low and high.", nameof(open));
+
+        if (close < low || close > high)
+            throw new ArgumentException("Close price must be between low and high.", nameof(close));
+
+        if (volume < 0)
+            throw new ArgumentException("Volume cannot be negative.", nameof(volume));
+
         Symbol = symbol.Trim().ToUpperInvariant();
         Date = date;
         Open = open;
