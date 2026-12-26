@@ -13,7 +13,7 @@ explicame brevemente qué hace cada skill cuando la usemos y por qué es el paso
 
 ## Estado actual del repo
 
-Stack: .NET 8, clean architecture en capas.
+Stack: .NET 10, clean architecture en capas.
 
 - `PortfolioAnalytics.Domain`: entidades (Portfolio, Position, BacktestRun, MarketDataPoint,
   PerformanceMetrics, StrategyDefinition), value object `Money`, servicio `BacktestCalculator`.
