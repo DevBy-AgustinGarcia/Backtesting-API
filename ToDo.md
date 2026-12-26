@@ -60,7 +60,7 @@ Mover la orquestación de backtests del controller a un command/handler de Appli
 - **Dashboard de métricas:** cuando existan resultados históricos consultables y una necesidad clara de UI.
 - **Integraciones reales de market data:** cuando el contrato normalizado esté estable.
 - **Procesamiento durable, worker separado y escalado:** ante necesidad de recuperación tras reinicios o múltiples instancias.
-- **CI/CD, observabilidad y despliegue:** cuando la aplicación deje de ser local-only.
+- **Observabilidad y despliegue automático (el CI ya compila y testea cada push):** cuando la aplicación deje de ser local-only.
 
 
 

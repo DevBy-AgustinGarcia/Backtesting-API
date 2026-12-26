@@ -124,11 +124,6 @@ public sealed class BacktestQueueTests
         BacktestExecutionQueue queue,
         CancellationToken cancellationToken)
     {
-        await foreach (var item in queue.ReadAllAsync(cancellationToken))
-        {
-            return item;
-        }
-
-        throw new InvalidOperationException("The queue completed before returning a work item.");
+        return await queue.ReadAllAsync(cancellationToken).FirstAsync(cancellationToken);
     }
 }

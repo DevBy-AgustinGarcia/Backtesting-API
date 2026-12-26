@@ -1,0 +1,14 @@
+<!-- Shared build settings: quality limits fail the build, locally and in CI. -->
+<Project>
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Development-only analyzers; they are not part of the published app. -->
+  <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)build/BannedSymbols.txt" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)build/SonarLint.xml" />
+  </ItemGroup>
+</Project>

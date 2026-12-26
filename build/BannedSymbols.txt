@@ -1,0 +1,10 @@
+P:System.DateTime.Now;Use DateTime.UtcNow: results must not depend on the machine time zone.
+P:System.DateTime.Today;Use DateTime.UtcNow: results must not depend on the machine time zone.
+P:System.DateTimeOffset.Now;Use DateTimeOffset.UtcNow: results must not depend on the machine time zone.
+P:System.Threading.Tasks.Task`1.Result;Use await: blocking can deadlock and starves threads.
+M:System.Threading.Tasks.Task.Wait;Use await: blocking can deadlock and starves threads.
+M:System.Threading.Thread.Sleep(System.Int32);Use await Task.Delay with a CancellationToken.
+M:System.Threading.Thread.Sleep(System.TimeSpan);Use await Task.Delay with a CancellationToken.
+M:System.Net.Http.HttpClient.#ctor;Use IHttpClientFactory: new clients exhaust sockets.
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler);Use IHttpClientFactory: new clients exhaust sockets.
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler,System.Boolean);Use IHttpClientFactory: new clients exhaust sockets.
