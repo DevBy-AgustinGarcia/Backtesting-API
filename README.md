@@ -64,7 +64,7 @@ This reduces coupling and makes it easier to test each layer.
 
 ## Technology stack
 
-- C# / .NET 8
+- C# / .NET 10
 - ASP.NET Core Web API
 - xUnit for tests
 - JWT for authentication
