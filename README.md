@@ -1,7 +1,7 @@
 # PortfolioAnalytics API
 
-![Build](https://img.shields.io/badge/build-GitHub%20Actions-blue)
-![.NET](https://img.shields.io/badge/.NET-8-512BD4)
+[![CI](https://github.com/Agustin-Garcia-Pais-Argentina/Backtesting-API/actions/workflows/ci.yml/badge.svg)](https://github.com/Agustin-Garcia-Pais-Argentina/Backtesting-API/actions/workflows/ci.yml)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 PortfolioAnalytics API is a financial analytics and portfolio management backend designed to be useful from the first iteration. The project combines authentication, portfolio tracking, position management, and market data access in a REST API that can serve as the foundation for backtesting, financial metrics, and decision automation.
@@ -71,6 +71,10 @@ This reduces coupling and makes it easier to test each layer.
 - BCrypt for password hashing
 - Repository Pattern (Abstracted for upcoming PostgreSQL/EF Core integration, currently in-memory for MVP)
 - Docker for local environment and deployment support
+
+## Quality limits
+
+The build fails, locally and in GitHub Actions, when a method exceeds 15 cognitive complexity, 10 cyclomatic complexity, 40 lines or 7 parameters, or when code uses an API listed in `build/BannedSymbols.txt`.
 
 ## How to use it
 

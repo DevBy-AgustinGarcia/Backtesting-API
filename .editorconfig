@@ -1,0 +1,25 @@
+# Code quality limits. Thresholds live in build/SonarLint.xml.
+root = true
+
+[*.cs]
+# Cognitive complexity, cyclomatic complexity, method length and parameter count.
+dotnet_diagnostic.S3776.severity = error
+dotnet_diagnostic.S1541.severity = error
+dotnet_diagnostic.S138.severity = error
+dotnet_diagnostic.S107.severity = error
+# APIs listed in build/BannedSymbols.txt.
+dotnet_diagnostic.RS0030.severity = error
+
+# Sonar style rules that fire today are off: they are not part of the agreed limits. Bug rules stay on.
+dotnet_diagnostic.S1481.severity = none
+dotnet_diagnostic.S2325.severity = none
+dotnet_diagnostic.S2365.severity = none
+dotnet_diagnostic.S2971.severity = none
+dotnet_diagnostic.S3267.severity = none
+dotnet_diagnostic.S4144.severity = none
+dotnet_diagnostic.S6580.severity = none
+dotnet_diagnostic.S6678.severity = none
+dotnet_diagnostic.S6960.severity = none
+dotnet_diagnostic.S6966.severity = none
+dotnet_diagnostic.S8969.severity = none
+dotnet_diagnostic.S9422.severity = none

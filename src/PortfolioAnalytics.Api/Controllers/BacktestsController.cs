@@ -32,24 +32,10 @@ public sealed class BacktestsController : ControllerBase
     [HttpPost("run")]
     public async Task<ActionResult<BacktestRunResponse>> RunAsync([FromBody] BacktestRunRequest request, CancellationToken cancellationToken)
     {
-        if (request is null)
+        var validationError = GetValidationError(request);
+        if (validationError is not null)
         {
-            return BadRequest("A backtest request is required.");
-        }
-
-        if (string.IsNullOrWhiteSpace(request.Symbol))
-        {
-            return BadRequest("A symbol is required.");
-        }
-
-        if (request.StartDate > request.EndDate)
-        {
-            return BadRequest("Start date cannot be later than end date.");
-        }
-
-        if (request.InitialCapital <= 0)
-        {
-            return BadRequest("Initial capital must be greater than zero.");
+            return BadRequest(validationError);
         }
 
         if (!TryGetCurrentUserId(out var currentUserId))
@@ -57,20 +43,7 @@ public sealed class BacktestsController : ControllerBase
             return Unauthorized();
         }
 
-        var response = new BacktestRunResponse
-        {
-            Id = Guid.NewGuid(),
-            UserId = currentUserId,
-            Symbol = request.Symbol,
-            StartDate = request.StartDate,
-            EndDate = request.EndDate,
-            InitialCapital = request.InitialCapital,
-            Source = request.Source,
-            StrategyType = "BuyAndHold",
-            Status = "Queued",
-            CreatedAt = DateTime.UtcNow,
-        };
-
+        var response = CreateQueuedRun(request, currentUserId);
         _executionStore.Save(response);
         try
         {
@@ -84,14 +57,7 @@ public sealed class BacktestsController : ControllerBase
         catch (BacktestQueueFullException)
         {
             _executionStore.Remove(response.Id);
-            return StatusCode(
-                StatusCodes.Status503ServiceUnavailable,
-                new ProblemDetails
-                {
-                    Status = StatusCodes.Status503ServiceUnavailable,
-                    Title = "Backtest queue is full.",
-                    Detail = "The backtest could not be queued. Please try again later."
-                });
+            return QueueFull();
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -134,6 +100,63 @@ public sealed class BacktestsController : ControllerBase
         }
 
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Returns the first problem found in the request, or null when it is valid.
+    /// </summary>
+    private static string? GetValidationError(BacktestRunRequest? request)
+    {
+        if (request is null)
+        {
+            return "A backtest request is required.";
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Symbol))
+        {
+            return "A symbol is required.";
+        }
+
+        if (request.StartDate > request.EndDate)
+        {
+            return "Start date cannot be later than end date.";
+        }
+
+        if (request.InitialCapital <= 0)
+        {
+            return "Initial capital must be greater than zero.";
+        }
+
+        return null;
+    }
+
+    private static BacktestRunResponse CreateQueuedRun(BacktestRunRequest request, Guid userId)
+    {
+        return new BacktestRunResponse
+        {
+            Id = Guid.NewGuid(),
+            UserId = userId,
+            Symbol = request.Symbol,
+            StartDate = request.StartDate,
+            EndDate = request.EndDate,
+            InitialCapital = request.InitialCapital,
+            Source = request.Source,
+            StrategyType = "BuyAndHold",
+            Status = "Queued",
+            CreatedAt = DateTime.UtcNow,
+        };
+    }
+
+    private ObjectResult QueueFull()
+    {
+        return StatusCode(
+            StatusCodes.Status503ServiceUnavailable,
+            new ProblemDetails
+            {
+                Status = StatusCodes.Status503ServiceUnavailable,
+                Title = "Backtest queue is full.",
+                Detail = "The backtest could not be queued. Please try again later."
+            });
     }
 
     private bool TryGetCurrentUserId(out Guid userId)

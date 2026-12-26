@@ -19,7 +19,9 @@ public class MarketDataPoint
     /// <summary>
     /// Validates the minimum invariants required for a meaningful market data record.
     /// </summary>
+#pragma warning disable S107 // An OHLCV bar has eight values by definition; grouping them would only hide that.
     public MarketDataPoint(string symbol, DateOnly date, decimal open, decimal high, decimal low, decimal close, decimal volume, string source)
+#pragma warning restore S107
     {
         if (string.IsNullOrWhiteSpace(symbol))
             throw new ArgumentException("Symbol is required.", nameof(symbol));

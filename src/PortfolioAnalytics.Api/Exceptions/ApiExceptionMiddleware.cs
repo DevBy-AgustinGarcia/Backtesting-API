@@ -52,7 +52,8 @@ public sealed class ApiExceptionMiddleware
             Instance = context.Request.Path
         };
 
-        return context.Response.WriteAsJsonAsync(problem);
+        // With no token, ASP.NET Core stops writing if the client disconnects, without throwing again.
+        return context.Response.WriteAsJsonAsync(problem, CancellationToken.None);
     }
 
     private static (int StatusCode, string Title, string Detail) MapException(Exception exception)
