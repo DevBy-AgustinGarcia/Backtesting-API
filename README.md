@@ -1,6 +1,6 @@
 # PortfolioAnalytics API
 
-[![CI](https://github.com/Agustin-Garcia-Pais-Argentina/Backtesting-API/actions/workflows/ci.yml/badge.svg)](https://github.com/Agustin-Garcia-Pais-Argentina/Backtesting-API/actions/workflows/ci.yml)
+[![CI](https://github.com/DevBy-AgustinGarcia/Backtesting-API/actions/workflows/ci.yml/badge.svg)](https://github.com/DevBy-AgustinGarcia/Backtesting-API/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
